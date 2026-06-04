@@ -1,0 +1,134 @@
+1. Created flutter project after fixing xcode (for ios simulator)
+2. Adding these dependencies in pubspec.yaml :
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+  hooks_riverpod: ^2.5.1
+  go_router: ^14.0.0
+  http: ^1.2.2
+  flutter_secure_storage: ^9.2.2
+  jwt_decoder: ^2.0.1
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+    build_runner: ^2.4.12
+  riverpod_generator: ^2.4.0
+  isar_generator: ^3.1.0+1
+
+
+  Error faced 1: 
+  while running flutter pub get in terminal:
+
+  sadmansalmansaad@Sadmans-MacBook-Pro rca_for_sosys % flutter pub g
+et
+Resolving dependencies... 
+Error on line 49, column 5 of pubspec.yaml: A dependency may only have one source.
+   ╷
+49 │ ┌     sdk: flutter
+50 │ │     build_runner: ^2.4.12
+51 │ │   riverpod_generator: ^2.4.0
+   │ └──^
+   ╵
+
+Failed to update packages.
+
+
+Fix: Indentation error in dart.
+
+Problem was:
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+    build_runner: ^2.4.12 // In this line.
+  riverpod_generator: ^2.4.0
+  isar_generator: ^3.1.0+1
+
+  solution: 
+
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.12 // fixed.
+  riverpod_generator: ^2.4.0
+  isar_generator: ^3.1.0+1
+
+
+  Warning faced 1: 
+
+
+Downloading packages... 
+  _fe_analyzer_shared 61.0.0 (100.0.0 available)
+  analyzer 5.13.0 (13.0.0 available)
+  analyzer_plugin 0.11.2 (0.14.9 available)
+  build 2.4.1 (4.0.6 available)
+  build_config 1.1.2 (1.3.0 available)
+  build_resolvers 2.4.2 (3.0.4 available)
+  build_runner 2.4.13 (2.15.0 available)
+  build_runner_core 7.3.2 (9.3.2 available)
+  custom_lint_core 0.6.3 (0.8.2 available)
+  dart_style 2.3.2 (3.1.9 available)
+  flutter_riverpod 2.6.1 (3.3.1 available)
+  flutter_secure_storage 9.2.4 (10.3.1 available)
+  flutter_secure_storage_linux 1.2.3 (3.0.1 available)
+  flutter_secure_storage_macos 3.1.3 (4.0.0 available)
+  flutter_secure_storage_platform_interface 1.1.2 (2.0.1 available)
+  flutter_secure_storage_web 1.2.1 (2.1.1 available)
+  flutter_secure_storage_windows 3.1.2 (4.2.2 available)
+  freezed_annotation 2.4.4 (3.1.0 available)
+  go_router 14.8.1 (17.3.0 available)
+  hooks_riverpod 2.6.1 (3.3.1 available)
+  js 0.6.7 (0.7.2 available)
+  matcher 0.12.19 (0.12.20 available)
+  meta 1.18.0 (1.18.2 available)
+  riverpod 2.6.1 (3.2.1 available)
+  riverpod_analyzer_utils 0.5.1 (0.5.10 available)
+  riverpod_annotation 2.6.1 (4.0.2 available)
+  riverpod_generator 2.4.0 (4.0.3 available)
+  shelf_web_socket 2.0.1 (3.0.0 available)
+  source_gen 1.5.0 (4.2.3 available)
+  test_api 0.7.11 (0.7.12 available)
+  vector_math 2.2.0 (2.4.0 available)
+  win32 5.15.0 (6.3.0 available)
+No dependencies changed.
+32 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+The following plugins do not support Swift Package Manager for ios:
+  - isar_flutter_libs
+  - flutter_secure_storage
+This will become an error in a future version of Flutter. Please contact the
+plugin maintainers to request Swift Package Manager adoption.
+The following plugins do not support Swift Package Manager for macos:
+  - isar_flutter_libs
+  - flutter_secure_storage_macos
+This will become an error in a future version of Flutter. Please contact the
+plugin maintainers to request Swift Package Manager adoption.
+
+
+
+Google AI studio explanation: 
+
+
+The output you're seeing reflects two significant transitions currently happening in the Flutter ecosystem as of mid-2026: the shift from CocoaPods to Swift Package Manager (SPM) and the major release of Riverpod 3.0.[1]
+Here is a breakdown of what these messages mean and how to resolve them.
+1. The Swift Package Manager (SPM) Warnings
+Flutter has officially made Swift Package Manager the default for iOS and macOS (starting with Flutter 3.44). The warning you see for isar_flutter_libs and flutter_secure_storage means these plugins are still using the older CocoaPods system.
+Why it's happening: Flutter is warning you that CocoaPods is being phased out (it will enter "read-only" mode in December 2026).[1][2][3][4] Plugins that don't migrate to SPM will eventually fail to build.
+How to fix flutter_secure_storage: You are on version 9.2.4, but version 10.3.1 is available.[1] The 10.x branch of flutter_secure_storage added official SPM support.[1] Updating will clear this warning.
+How to fix isar_flutter_libs: Isar has been slower to adopt SPM. For now, Flutter will automatically "fall back" to CocoaPods for this plugin, so your app will still build. You should monitor the Isar GitHub for a version 4.0 or a patch that adds a Package.swift file.
+2. Dependency Incompatibility (Riverpod 3.0)
+The message "32 packages have newer versions incompatible with dependency constraints" is appearing because you are likely using Riverpod 2.x, while Riverpod 3.x is now the stable standard.[1]
+Because Riverpod 3.0 introduces breaking changes (like the removal of several AutoDispose interfaces and a new generator), pub will not automatically upgrade you to prevent breaking your code.
+Recommended Steps to Resolve
+To bring your project up to date and resolve these warnings, follow this sequence:
+Step 1: Upgrade to Major Versions
+Run the following command to force Flutter to update your pubspec.yaml to the latest major versions:
+
+
+Solution to warning: 
+
+flutter pub upgrade --major-versions
